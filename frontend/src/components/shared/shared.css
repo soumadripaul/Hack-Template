@@ -1,0 +1,83 @@
+/* ==========================================================================
+   Shared Component Styles (PageHeader & SiteFooter)
+   ========================================================================== */
+
+.page-header {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.25rem;
+  margin-bottom: 1.35rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #dbe2f0;
+}
+
+/* Signature Royal Blue -> Gold accent bar under every PageHeader */
+.page-header::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  width: 4rem;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #2f55d4, #ffc21c);
+}
+
+.page-header > div:first-child {
+  min-width: 0;
+}
+
+.page-header-eyebrow {
+  margin: 0 0 0.5rem;
+  color: #2f55d4;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.page-header-title {
+  margin: 0;
+  color: #13204a;
+  font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.page-header-description {
+  margin-top: 0.5rem;
+  color: #617096;
+  line-height: 1.65;
+}
+
+.page-header-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px var(--layout-page-gutter);
+  border-top: 1px solid #dbe2f0;
+  background: #ffffff;
+  color: #8390ad;
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+@media (max-width: 640px) {
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

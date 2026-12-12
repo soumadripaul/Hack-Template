@@ -1,0 +1,194 @@
+/* ==========================================================================
+   Design System Theme Layer
+   Replicates the exact visual tokens, typography, shadows, interactive
+   primitives, and motion language of the reference project.
+   ========================================================================== */
+
+:root {
+  /* Core Palette */
+  --background: #f3f6fb;
+  --foreground: #13204a;
+  --card: #ffffff;
+  --card-foreground: #13204a;
+  --popover: #ffffff;
+  --popover-foreground: #13204a;
+  --primary: #2f55d4;
+  --primary-foreground: #ffffff;
+  --secondary: #eef2ff;
+  --secondary-foreground: #213b91;
+  --muted: #f3f6fb;
+  --muted-foreground: #617096;
+  --accent: #fff4c4;
+  --accent-foreground: #13204a;
+  --destructive: #d93a2b;
+  --border: #dbe2f0;
+  --input: #c5cee3;
+  --ring: #2f55d4;
+
+  /* Brand & Semantic Tokens */
+  --brand-navy: #13204a;
+  --brand-navy-soft: #253665;
+  --brand-teal: #2f55d4;
+  --brand-cyan: #6786ed;
+  --warning: #b77400;
+  --warning-soft: #fff5ce;
+  --danger-soft: #fff4f2;
+  --success: #12805c;
+
+  /* Radius & Layout */
+  --radius: 0.9rem;
+  --radius-xl: 1.125rem;
+  --layout-content-width: 76rem;
+  --layout-page-gutter: clamp(1rem, 3vw, 2.5rem);
+
+  /* Elevation Shadows */
+  --shadow-sm: 0 2px 8px rgba(19, 32, 74, 0.06);
+  --shadow-md: 0 14px 34px rgba(19, 32, 74, 0.11);
+  --shadow-lg: 0 28px 70px rgba(8, 17, 50, 0.24);
+
+  /* Signature Gradients */
+  --reference-gradient: linear-gradient(135deg, #13204a 0%, #1e347c 52%, #2f55d4 100%);
+  --reference-yellow-gradient: linear-gradient(135deg, #ffd85d 0%, #ffc21c 58%, #f4a800 100%);
+
+  font-family: "Hind Siliguri", system-ui, sans-serif;
+}
+
+html,
+body,
+button,
+input,
+select,
+textarea {
+  font-family: "Hind Siliguri", system-ui, sans-serif;
+}
+
+body {
+  background:
+    radial-gradient(circle at 92% 3%, rgba(47, 85, 212, 0.08), transparent 24rem),
+    #f3f6fb;
+  color: #13204a;
+  font-size: 16px;
+}
+
+h1,
+h2,
+h3,
+h4,
+.page-header-title,
+.brand-name,
+.route-group-brand,
+[data-slot="card-title"] {
+  font-family: "Anek Bangla", "Hind Siliguri", system-ui, sans-serif;
+  letter-spacing: -0.018em;
+  line-height: 1.15;
+}
+
+::selection {
+  background: rgba(255, 194, 28, 0.55);
+  color: #13204a;
+}
+
+:focus-visible {
+  outline: 3px solid #2f55d4 !important;
+  outline-offset: 3px !important;
+}
+
+/* ==========================================================================
+   Reference Motion Language
+   ========================================================================== */
+
+/* Standard page/card entrance: crisp 450ms deceleration curve */
+@keyframes ref-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+@keyframes ref-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.72);
+  }
+}
+
+@keyframes ref-float {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+/* Automatic entrance animation for main page content inside the shell */
+.route-group-shell .route-group-content > * {
+  animation: ref-enter 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+/* ==========================================================================
+   shadcn/ui Primitive Theme Overrides
+   Pill buttons with subtle lift on hover, crisp cards, rounded inputs
+   ========================================================================== */
+
+[data-slot="button"],
+.btn {
+  border-radius: 999px !important;
+  font-weight: 650;
+  transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+[data-slot="button"]:hover:not(:disabled),
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+}
+
+[data-slot="button"]:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+[data-slot="button"][data-variant="default"],
+.auth-submit-btn {
+  background: var(--reference-gradient) !important;
+  color: #ffffff !important;
+  box-shadow: 0 8px 18px rgba(47, 85, 212, 0.18);
+}
+
+[data-slot="button"][data-variant="outline"] {
+  border: 1.5px solid #13204a;
+  background: #ffffff;
+  color: #13204a;
+}
+
+[data-slot="card"] {
+  border: 1px solid #dbe2f0;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-slot="card"]:hover {
+  border-color: #c5cee3;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+textarea,
+select {
+  border-color: #c5cee3 !important;
+  border-radius: 12px !important;
+  background: #ffffff !important;
+  color: #13204a !important;
+}
+
+[data-slot="badge"] {
+  border-radius: 999px;
+  font-weight: 650;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
